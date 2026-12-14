@@ -1,0 +1,31 @@
+{
+  "name": "vegetariana",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Vegetariana",
+      "emailAndPassword": { "enabled": true },
+      // Origen del WebView de la APK cuando no navega el sitio hospedado.
+      "trustedOrigins": ["https://localhost"]
+      // Auth0 se agrega acá cuando exista el tenant:
+      // "plugins": {
+      //   "genericOAuth": {
+      //     "providers": [{
+      //       "providerId": "auth0",
+      //       "clientId": "REEMPLAZAR",
+      //       "clientSecret": "${env:AUTH0_CLIENT_SECRET}",
+      //       "discoveryUrl": "https://TU-TENANT.auth0.com/.well-known/openid-configuration"
+      //     }]
+      //   }
+      // }
+    }
+  }
+}
